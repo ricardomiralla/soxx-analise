@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análise iShares Semiconductor ETF — SOXX | Junho 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 13px; color: #2D2D2D; background: #F4F6FA; }
+
+  .page { max-width: 820px; margin: 0 auto; padding: 28px 16px 48px; }
+
+  /* HEADER */
+  .hdr { background: #1B3A6B; border-radius: 10px; padding: 28px 32px 20px; margin-bottom: 20px; }
+  .hdr-label { font-size: 10px; color: #7BAEE8; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .hdr-title { font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+  .hdr-sub { font-size: 14px; color: #A8C4E8; margin-bottom: 16px; }
+  .hdr-meta { display: flex; gap: 24px; border-top: 1px solid rgba(255,255,255,0.18); padding-top: 14px; flex-wrap: wrap; }
+  .hdr-meta span { font-size: 11px; color: #A8C4E8; }
+  .hdr-meta strong { color: #fff; }
+
+  /* KPI */
+  .kpi-grid { display: grid; grid-template-columns: repeat(6,1fr); gap: 8px; margin-bottom: 24px; }
+  .kpi { background: #D6E4F7; border-radius: 8px; padding: 12px 6px; text-align: center; }
+  .kpi-label { display: block; font-size: 9px; color: #555; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
+  .kpi-val { display: block; font-size: 15px; font-weight: 700; }
+  .kv-blue { color: #1B3A6B; }
+  .kv-green { color: #1A7A3F; }
+  .kv-orange { color: #B7700A; }
+
+  /* CARD */
+  .card { background: #fff; border-radius: 10px; padding: 24px 28px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07); }
+
+  /* HEADINGS */
+  .sec { font-size: 15px; font-weight: 700; color: #1B3A6B; border-bottom: 3px solid #2E5FA3; padding-bottom: 7px; margin: 0 0 14px; }
+  .sub { font-size: 13px; font-weight: 700; color: #2E5FA3; margin: 16px 0 6px; }
+
+  /* TEXT */
+  p.txt { font-size: 13px; line-height: 1.68; color: #2D2D2D; margin-bottom: 10px; }
+  p.note { font-size: 12px; color: #666; font-style: italic; margin: 4px 0 8px; }
+
+  /* BULLETS */
+  ul.bl { list-style: none; padding: 0; margin: 4px 0 10px; }
+  ul.bl li { padding: 3px 0 3px 16px; font-size: 13px; color: #2D2D2D; position: relative; line-height: 1.5; }
+  ul.bl li::before { content: "•"; position: absolute; left: 3px; color: #2E5FA3; font-weight: 700; }
+
+  /* TABLES */
+  table.dt { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 12.5px; }
+  table.dt th { background: #1B3A6B; color: #fff; padding: 9px 10px; font-size: 12px; font-weight: 700; text-align: center; }
+  table.dt th.tl { text-align: left; }
+  table.dt td { padding: 7px 10px; border: 1px solid #D8E2F0; color: #2D2D2D; text-align: center; background: #fff; }
+  table.dt tr:nth-child(even) td { background: #F5F7FA; }
+  table.dt td.tl { text-align: left; font-weight: 600; }
+  .tg { color: #1A7A3F; font-weight: 700; }
+  .tr { color: #C0392B; font-weight: 700; }
+  .to { color: #B7700A; font-weight: 700; }
+  .tb { color: #1B3A6B; font-weight: 700; }
+  .ttotal td { background: #D6E4F7 !important; font-weight: 700; color: #1B3A6B; }
+
+  /* VERDICT */
+  .vbox { border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+  .vt { padding: 11px 16px; font-weight: 700; font-size: 13px; }
+  .vi { padding: 6px 16px 6px 28px; font-size: 12.5px; color: #2D2D2D; line-height: 1.55; position: relative; }
+  .vi::before { content: "•"; position: absolute; left: 14px; font-weight: 700; }
+  .vg .vt { background: #E8F5E9; color: #1A7A3F; }
+  .vg .vi { background: #F2FAF2; }
+  .vg .vi::before { color: #1A7A3F; }
+  .vo .vt { background: #FFF8E1; color: #B7700A; }
+  .vo .vi { background: #FFFEF5; }
+  .vo .vi::before { color: #B7700A; }
+
+  /* NOTICE */
+  .notice { background: #EEF4FC; border-left: 5px solid #2E5FA3; border-radius: 0 8px 8px 0; padding: 14px 16px; font-size: 12px; color: #444; line-height: 1.6; margin-top: 6px; }
+  .notice strong { color: #1B3A6B; }
+
+  /* FOOTER */
+  .ftr { background: #1B3A6B; border-radius: 10px; padding: 14px 24px; text-align: center; font-size: 11px; color: #A8C4E8; margin-top: 20px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    .kpi-grid { grid-template-columns: repeat(3,1fr); }
+    .hdr { padding: 20px 18px 16px; }
+    .card { padding: 18px 16px; }
+    .hdr-title { font-size: 20px; }
+    table.dt { font-size: 11.5px; }
+    table.dt th, table.dt td { padding: 6px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-label">Análise de Investimento</div>
+    <div class="hdr-title">iShares Semiconductor ETF</div>
+    <div class="hdr-sub">SOXX &nbsp;|&nbsp; NASDAQ &nbsp;|&nbsp; BlackRock / iShares</div>
+    <div class="hdr-meta">
+      <span><strong>Referência:</strong> 31 mar 2026 (Fact Sheet) / 03 jun 2026 (mercado)</span>
+      <span><strong>Categoria:</strong> ETF de Ações — Semicondutores</span>
+      <span><strong>Uso:</strong> Confidencial</span>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="kpi-grid">
+    <div class="kpi"><span class="kpi-label">AUM</span><span class="kpi-val kv-blue">US$ 20,59 Bi</span></div>
+    <div class="kpi"><span class="kpi-label">Taxa a.a.</span><span class="kpi-val kv-blue">0,34%</span></div>
+    <div class="kpi"><span class="kpi-label">Retorno 12m</span><span class="kpi-val kv-green">+76,05%</span></div>
+    <div class="kpi"><span class="kpi-label">Retorno 5a a.a.</span><span class="kpi-val kv-green">+19,37%</span></div>
+    <div class="kpi"><span class="kpi-label">Vol. 3a (&sigma;)</span><span class="kpi-val kv-orange">26,87%</span></div>
+    <div class="kpi"><span class="kpi-label">Beta 3a / S&amp;P</span><span class="kpi-val kv-orange">1,58x</span></div>
+  </div>
+
+  <!-- 1. VISÃO GERAL -->
+  <div class="card">
+    <div class="sec">1. Visão Geral do Fundo</div>
+    <p class="txt">O iShares Semiconductor ETF (SOXX) é um dos ETFs de semicondutores mais tradicionais e líquidos do mercado americano. Lançado em julho de 2001, replica o NYSE Semiconductor Index (anteriormente PHLX SOX Index), composto por ~30 empresas listadas nos EUA no setor de semicondutores.</p>
+    <div class="sub">1.1. Estrutura e Objetivo</div>
+    <p class="txt">O fundo investe em toda a cadeia de valor dos semicondutores: designers de chips, fabricantes e fornecedores de equipamentos. Metodologia com cap de 8% para as 5 maiores posições e 4% para as demais, promovendo equilíbrio entre as holdings.</p>
+    <div class="sub">1.2. Principais Características</div>
+    <ul class="bl">
+      <li>Ticker: SOXX &nbsp;|&nbsp; Bolsa: NASDAQ</li>
+      <li>Benchmark: NYSE Semiconductor Index</li>
+      <li>Lançamento: 10 de julho de 2001</li>
+      <li>Número de holdings: 30 empresas</li>
+      <li>Distribuição de dividendos: trimestral &nbsp;|&nbsp; Dividend yield (30d SEC): 0,27% a.a.</li>
+      <li>CUSIP: 464287523</li>
+    </ul>
+  </div>
+
+  <!-- 2. GESTORA -->
+  <div class="card">
+    <div class="sec">2. Gestora: BlackRock / iShares</div>
+    <p class="txt">O SOXX é gerido pela BlackRock — maior gestora de ativos do planeta, com mais de US$ 10 trilhões em AUM —, por meio da divisão iShares, a maior plataforma de ETFs do mundo.</p>
+    <div class="sub">2.1. Equipe de Gestão</div>
+    <p class="txt">4 gestores com tenure médio de 4,17 anos: Jennifer Hsui (desde 2012), Peter Sietsema e Matt Waldron (2025). A BlackRock utiliza processos sistemáticos e automatizados de rebalanceamento para minimizar custos de transação e tracking error.</p>
+    <div class="sub">2.2. Solidez Institucional</div>
+    <ul class="bl">
+      <li>Maior gestora de ativos do mundo: mais de US$ 10 tri em AUM global</li>
+      <li>iShares: plataforma de ETF líder mundial com mais de 900 produtos</li>
+      <li>Regulação: sujeito à supervisão da SEC (Securities and Exchange Commission)</li>
+      <li>Morningstar Medalist Rating: BRONZE (fev/2026)</li>
+      <li>Rating Morningstar: 4 estrelas (3 e 5 anos) | 5 estrelas (10 anos)</li>
+    </ul>
+  </div>
+
+  <!-- 3. DESEMPENHO -->
+  <div class="card">
+    <div class="sec">3. Histórico de Desempenho</div>
+    <div class="sub">3.1. Performance por Ano Civil</div>
+    <p class="txt">O histórico evidencia o caráter cíclico e de alto crescimento do setor de semicondutores.</p>
+    <table class="dt">
+      <thead><tr><th class="tl">Ano</th><th>Retorno NAV</th><th>Retorno Mercado</th><th>Benchmark</th></tr></thead>
+      <tbody>
+        <tr><td class="tl">2021</td><td class="tg">+44,00%</td><td class="tg">+44,10%</td><td class="tg">+44,70%</td></tr>
+        <tr><td class="tl">2022</td><td class="tr">&#8722;35,03%</td><td class="tr">&#8722;35,09%</td><td class="tr">&#8722;34,77%</td></tr>
+        <tr><td class="tl">2023</td><td class="tg">+66,90%</td><td class="tg">+67,13%</td><td class="tg">+67,61%</td></tr>
+        <tr><td class="tl">2024</td><td class="tg">+12,97%</td><td class="tg">+12,92%</td><td class="tg">+13,41%</td></tr>
+        <tr><td class="tl">2025</td><td class="tg">+40,71%</td><td class="tg">+40,73%</td><td class="tg">+41,22%</td></tr>
+      </tbody>
+    </table>
+    <div class="sub">3.2. Performance Anualizada</div>
+    <table class="dt">
+      <thead><tr><th class="tl">Horizonte</th><th>Retorno NAV</th><th>Retorno Mercado</th></tr></thead>
+      <tbody>
+        <tr><td class="tl">1 ano</td><td class="tg">+76,05%</td><td class="tg">+75,76%</td></tr>
+        <tr><td class="tl">3 anos a.a.</td><td class="tg">+31,33%</td><td class="tg">+31,31%</td></tr>
+        <tr><td class="tl">5 anos a.a.</td><td class="tg">+19,37%</td><td class="tg">+19,35%</td></tr>
+        <tr><td class="tl">10 anos a.a.</td><td class="tg">+28,11%</td><td class="tg">+28,10%</td></tr>
+        <tr><td class="tl">Desde início a.a.</td><td class="tg">+12,50%</td><td class="tg">+12,50%</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Em abril/2026, o SOXX retornou +40,3% no mês — grau A versus média de +19,1% da categoria tecnologia.</p>
+  </div>
+
+  <!-- 4. CARTEIRA -->
+  <div class="card">
+    <div class="sec">4. Composição da Carteira</div>
+    <div class="sub">4.1. Principais Holdings</div>
+    <p class="txt">As 10 maiores posições representam 57,42% do fundo. O cap de 8% limita concentração excessiva em qualquer nome individual.</p>
+    <table class="dt">
+      <thead><tr><th class="tl">Empresa</th><th>Participação (%)</th></tr></thead>
+      <tbody>
+        <tr><td class="tl">NVIDIA Corp</td><td>8,40%</td></tr>
+        <tr><td class="tl">Broadcom Inc</td><td>8,27%</td></tr>
+        <tr><td class="tl">Micron Technology</td><td>6,99%</td></tr>
+        <tr><td class="tl">Advanced Micro Devices (AMD)</td><td>6,47%</td></tr>
+        <tr><td class="tl">Applied Materials</td><td>5,84%</td></tr>
+        <tr><td class="tl">Marvell Technology</td><td>5,17%</td></tr>
+        <tr><td class="tl">Intel Corporation</td><td>4,13%</td></tr>
+        <tr><td class="tl">KLA Corp</td><td>4,12%</td></tr>
+        <tr><td class="tl">Monolithic Power Systems</td><td>4,08%</td></tr>
+        <tr><td class="tl">Teradyne</td><td>3,95%</td></tr>
+        <tr class="ttotal"><td class="tl">Total Top 10</td><td>57,42%</td></tr>
+      </tbody>
+    </table>
+    <div class="sub">4.2. Alocação Setorial</div>
+    <ul class="bl">
+      <li>Semiconductors (design e fabricação): 75,71%</li>
+      <li>Semiconductor Equipment (equipamentos): 24,16%</li>
+      <li>Caixa e derivativos: 0,13%</li>
+    </ul>
+  </div>
+
+  <!-- 5. RISCO -->
+  <div class="card">
+    <div class="sec">5. Volatilidade e Métricas de Risco</div>
+    <p class="txt">O SOXX é um ETF setorial de alto crescimento, com volatilidade significativamente acima da média de mercado:</p>
+    <table class="dt">
+      <thead><tr><th class="tl">Métrica de Risco</th><th>SOXX</th><th>Referência</th></tr></thead>
+      <tbody>
+        <tr><td class="tl">Desvio padrão (3 anos)</td><td class="to">26,87%</td><td>Alta para ETF setorial</td></tr>
+        <tr><td class="tl">Desvio padrão (10 anos, est.)</td><td class="to">~29,6%</td><td>Quase 2x o VTI (mercado amplo)</td></tr>
+        <tr><td class="tl">Beta vs S&amp;P 500 (3 anos)</td><td class="to">1,58x</td><td>Alta sensibilidade ao mercado</td></tr>
+        <tr><td class="tl">Beta vs S&amp;P 500 (estimado)</td><td class="to">~2,06x</td><td>Move ~2x o mercado</td></tr>
+        <tr><td class="tl">Max drawdown histórico</td><td class="tr">~&#8722;45,8%</td><td>2022: &#8722;35%</td></tr>
+        <tr><td class="tl">Índice de Sharpe (10 anos)</td><td>~0,69</td><td>vs VTI: 0,77</td></tr>
+        <tr><td class="tl">P/E ratio (carteira)</td><td class="to">42,29x</td><td>Valuation premium</td></tr>
+        <tr><td class="tl">P/B ratio (carteira)</td><td class="to">6,87x</td><td>Alto crescimento esperado</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Contexto 12m (2025–2026): forte valorização pelo boom de IA, com correções pontuais acima de 15% por restrições EUA-China e variações nas expectativas de juros nos EUA.</p>
+  </div>
+
+  <!-- 6. COMPARAÇÃO -->
+  <div class="card">
+    <div class="sec">6. Comparação com Investimentos Similares</div>
+    <table class="dt">
+      <thead><tr><th class="tl">Indicador</th><th>SOXX (iShares)</th><th>SMH (VanEck)</th><th>SOXQ (iShares)</th></tr></thead>
+      <tbody>
+        <tr><td class="tl">Índice rastreado</td><td>NYSE Semiconductor</td><td>MVIS US Listed Semi 25</td><td>NYSE Semiconductor</td></tr>
+        <tr><td class="tl">N&#186; de holdings</td><td>~30</td><td>~25</td><td>~30</td></tr>
+        <tr><td class="tl">Expense ratio</td><td>0,34%</td><td>0,35%</td><td>0,19%</td></tr>
+        <tr><td class="tl">AUM</td><td>US$ 20,59 Bi</td><td>~US$ 22 Bi</td><td>~US$ 1,2 Bi</td></tr>
+        <tr><td class="tl">Exposição geográfica</td><td>Foco EUA</td><td>Global (TSMC, ASML)</td><td>Foco EUA</td></tr>
+        <tr><td class="tl">Concentração top 1</td><td>~8% (cap)</td><td>~19% NVIDIA livre</td><td>~8% (cap)</td></tr>
+        <tr><td class="tl">Retorno 5 anos a.a.</td><td class="tg">+19,37%</td><td class="tg">+32,5% (~398% total)</td><td class="tg">+28,81%</td></tr>
+        <tr><td class="tl">Liquidez diária (média 3m)</td><td>~US$ 2,38 Bi/dia</td><td>~US$ 3,50 Bi/dia</td><td>~US$ 66,6 Mi/dia</td></tr>
+        <tr><td class="tl">Morningstar</td><td>4-5 &#9733; / Bronze</td><td>&#8212;</td><td>&#8212;</td></tr>
+      </tbody>
+    </table>
+    <div class="sub">6.1. SOXX vs SMH (VanEck)</div>
+    <p class="txt">O SMH superou significativamente o SOXX nos últimos 5 anos (+32,5% vs +19,37% a.a.) pela alta concentração em NVIDIA (~19%), que triplicou em 2023 e continuou subindo. Em contrapartida, o SOXX oferece maior equilíbrio com o cap de 8%, desempenhando melhor quando o rally se amplia para mid-caps e equipamentos.</p>
+    <div class="sub">6.2. SOXX vs SOXQ (iShares)</div>
+    <p class="txt">O SOXQ rastreia o mesmo índice com expense ratio de apenas 0,19% a.a. A principal desvantagem é a liquidez diária de ~US$ 66,6 Mi versus ~US$ 2,38 Bi do SOXX, tornando-o menos adequado para posições maiores ou operações institucionais.</p>
+    <div class="sub">6.3. Conclusão da Comparação</div>
+    <ul class="bl">
+      <li>Melhor diversificação e equilíbrio: SOXX (cap de 8% por ativo)</li>
+      <li>Maior exposição ao ciclo de IA via NVIDIA: SMH (sem cap rígido)</li>
+      <li>Opção mais econômica na mesma metodologia: SOXQ (0,19%)</li>
+      <li>Maior liquidez diária: SMH (~US$ 3,50 Bi) &gt; SOXX (~US$ 2,38 Bi) &gt;&gt; SOXQ (~US$ 66,6 Mi)</li>
+    </ul>
+  </div>
+
+  <!-- 7. ANÁLISE CONSOLIDADA -->
+  <div class="card">
+    <div class="sec">7. Análise Consolidada — Pontos Fortes e Riscos</div>
+    <div class="vbox vg">
+      <div class="vt">&#10003; Pontos Fortes</div>
+      <div class="vi">Gestora de classe mundial: BlackRock/iShares (maior do mundo em ETFs)</div>
+      <div class="vi">Histórico sólido desde 2001, retorno acumulado excepcional de longo prazo</div>
+      <div class="vi">Exposição ampla ao setor, com cap de 8% por holding — sem concentração excessiva</div>
+      <div class="vi">Benefício direto do boom de IA e expansão de data centers</div>
+      <div class="vi">Taxa de administração competitiva de apenas 0,34% a.a.</div>
+      <div class="vi">Morningstar: 4-5 estrelas e medalha Bronze (fev/2026)</div>
+      <div class="vi">Influxo recorde: US$ 5,5 bi em ETFs de semicondutores apenas em abril/2026</div>
+    </div>
+    <div style="height:10px;"></div>
+    <div class="vbox vo">
+      <div class="vt">&#9888; Riscos e Atenção</div>
+      <div class="vi">Alta volatilidade: desvio padrão de ~27–30% — não adequado para perfil conservador</div>
+      <div class="vi">Beta elevado (~1,58–2,06): amplifica quedas do mercado</div>
+      <div class="vi">Concentração setorial: 100% em semicondutores — sem diversificação entre setores</div>
+      <div class="vi">Risco geopolítico: tensões EUA-China sobre chips e cadeia de fornecimento</div>
+      <div class="vi">Valuation premium: P/E de 42x requer crescimento robusto para se sustentar</div>
+      <div class="vi">Drawdowns históricos severos: &#8722;35% em 2022; máximo histórico de &#8722;45,8%</div>
+    </div>
+    <div style="height:14px;"></div>
+    <div class="notice">
+      <strong>&#9888; Aviso Legal:</strong> Este material tem caráter informativo e educacional e não constitui recomendação de investimento. Rentabilidade passada não garante resultados futuros. Dados de referência: Fact Sheet iShares de 31/03/2026 e fontes de mercado de 03/06/2026. Consulte um assessor de investimentos habilitado antes de tomar qualquer decisão.
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="ftr">
+    Análise iShares SOXX &nbsp;|&nbsp; BlackRock / iShares &nbsp;|&nbsp; Junho 2026 &nbsp;|&nbsp; Uso interno — Confidencial
+  </div>
+
+</div>
+</body>
+</html>
